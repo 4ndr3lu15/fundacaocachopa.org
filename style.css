@@ -1,0 +1,34 @@
+/* A page in Shell's manner: one quiet sheet, on one of Shell's papers (SITE.md, "Paper: <day> <night>").
+   What lies on it is brand/sheet.css; here are the frame, and plain Markdown. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; background: var(--paper); transition: background .7s, color .7s; -webkit-font-smoothing: antialiased; }
+main { flex: 1; padding-bottom: 96px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0 2px; }
+.mark { display: inline-flex; align-items: center; gap: 8px; font: 600 17px/1 var(--display); letter-spacing: -.01em; text-decoration: none; }
+.mark svg { width: 21px; height: 21px; margin-left: -5px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15.5px; }
+.top nav a { text-decoration: none; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .35s; }
+.top nav a:hover { background-size: 100% 1.5px; }
+.top nav a[aria-current] { color: var(--accent); background-size: 16px 2px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0 30px; font: 400 12.5px/1.5 var(--mono); color: var(--dim); }
+
+/* plain Markdown, for a page without sections */
+main > :is(h1, h2, h3, p, ul, ol, blockquote, pre) { max-width: 36em; }
+main > h1 { margin: clamp(56px, 10vh, 104px) 0 28px; max-width: 14em; font: 550 clamp(36px, 5.6vw, 68px)/1.04 var(--display); letter-spacing: -.032em; text-wrap: balance; }
+main > h2 { margin: 2.2em 0 .6em; font: 600 26px/1.2 var(--display); letter-spacing: -.015em; }
+main > h3 { margin: 1.8em 0 .5em; font: 600 19px/1.3 var(--display); }
+.sheet main > :is(p, ul, ol) { margin: 0 0 1.1em; }
+main > ul:not(.around), main > ol { padding-left: 1.2em; }
+.sheet main > .around { margin-top: 48px; max-width: none; }
+main > p a, main li a:not(.word) { text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--accent); }
+main > blockquote { margin: 1.6em 0; padding: 0 0 0 20px; border-left: 1.5px solid var(--gold); }
+main code { font: .92em var(--mono); }
+main pre { overflow-x: auto; }
+main img { max-width: 100%; height: auto; }
+main > .small-caps { margin: 64px 0 -40px; }
+
+@media (max-width: 760px) { .top { padding-top: 20px; } main { padding-bottom: 72px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body, .top nav a { transition: none; } }
